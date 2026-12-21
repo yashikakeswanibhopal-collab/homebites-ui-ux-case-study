@@ -1,0 +1,1334 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#10150d">
+<meta name="description" content="HomeBites — a UI/UX case study connecting people with trusted local home chefs and healthy homemade food.">
+<title>HomeBites — Every Bite Feels Like Home</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+:root{
+--bg:#0b0d09;
+--panel:#141a10;
+--panel2:#1b2415;
+--green:#a6d84a;
+--lime:#c6f36a;
+--cream:#f4f0df;
+--muted:#a8ad9c;
+--olive:#56652a;
+--line:rgba(198,243,106,.16);
+--serif:Georgia,serif
+}
+
+*{box-sizing:border-box}
+
+html{
+scroll-behavior:smooth;
+scroll-padding-top:90px
+}
+
+body{
+margin:0;
+background:var(--bg);
+color:var(--cream);
+font-family:"DM Sans",sans-serif;
+overflow-x:hidden
+}
+
+a{color:inherit;text-decoration:none}
+button{font:inherit}
+
+.grain{
+position:fixed;
+inset:0;
+pointer-events:none;
+z-index:10;
+opacity:.035;
+background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.45'/%3E%3C/svg%3E")
+}
+
+nav{
+height:82px;
+padding:0 7vw;
+display:flex;
+align-items:center;
+justify-content:space-between;
+position:fixed;
+z-index:20;
+top:0;
+width:100%;
+background:rgba(11,13,9,.78);
+backdrop-filter:blur(18px);
+border-bottom:1px solid rgba(255,255,255,.06)
+}
+
+.brand{
+display:flex;
+align-items:center;
+gap:10px;
+font-family:Manrope;
+font-weight:800;
+letter-spacing:-.7px
+}
+
+.brand img{
+width:48px;
+height:48px;
+object-fit:cover;
+border-radius:50%;
+mix-blend-mode:screen
+}
+
+.brand span{font-size:19px}
+.brand b{color:var(--green)}
+
+.navlinks{
+display:flex;
+gap:28px;
+color:#c4c8ba;
+font-size:12px;
+letter-spacing:.08em;
+text-transform:uppercase
+}
+
+.navlinks a{transition:.25s}
+.navlinks a:hover{color:var(--lime)}
+
+.nav-cta,.btn{
+border:1px solid rgba(198,243,106,.45);
+padding:12px 18px;
+border-radius:99px;
+color:var(--lime);
+font-size:12px;
+letter-spacing:.06em;
+text-transform:uppercase;
+transition:.3s
+}
+
+.nav-cta:hover,.btn:hover{
+background:var(--lime);
+color:#10150d;
+transform:translateY(-3px)
+}
+
+.hero{
+min-height:100vh;
+padding:145px 7vw 80px;
+display:grid;
+grid-template-columns:1.02fr .98fr;
+align-items:center;
+gap:5vw;
+position:relative;
+overflow:hidden;
+background:
+radial-gradient(ellipse at 76% 46%,rgba(103,139,42,.19),transparent 42%),
+linear-gradient(130deg,#0b0d09,#10170d 60%,#0b0d09)
+}
+
+.hero:before{
+content:"";
+position:absolute;
+width:560px;
+height:560px;
+border:1px solid rgba(166,216,74,.12);
+border-radius:50%;
+right:-100px;
+top:17%;
+box-shadow:
+0 0 0 55px rgba(166,216,74,.025),
+0 0 0 110px rgba(166,216,74,.02)
+}
+
+.eyebrow{
+display:flex;
+align-items:center;
+gap:12px;
+color:var(--green);
+font-size:11px;
+letter-spacing:.22em;
+text-transform:uppercase;
+font-weight:700
+}
+
+.eyebrow:before{
+content:"";
+width:32px;
+height:1px;
+background:var(--green)
+}
+
+h1,h2,h3,p{margin-top:0}
+
+h1{
+font-family:Manrope,sans-serif;
+font-size:clamp(58px,8vw,112px);
+line-height:.91;
+letter-spacing:-.085em;
+margin:25px 0 25px;
+font-weight:800
+}
+
+h1 span{
+color:var(--green);
+display:block
+}
+
+.hero-copy{
+max-width:510px;
+color:#c2c7b8;
+font-size:17px;
+line-height:1.8
+}
+
+.hero-actions{
+display:flex;
+gap:14px;
+align-items:center;
+margin-top:34px;
+flex-wrap:wrap
+}
+
+.btn.primary{
+background:var(--lime);
+color:#11170b;
+font-weight:700
+}
+
+.hero-note{
+font-size:11px;
+color:#879078;
+letter-spacing:.1em;
+margin-top:28px;
+text-transform:uppercase
+}
+
+.hero-art{
+position:relative;
+display:flex;
+justify-content:center;
+align-items:center;
+min-height:510px
+}
+
+.hero-logo{
+width:min(100%,420px);
+filter:drop-shadow(0 30px 65px rgba(0,0,0,.55));
+mix-blend-mode:screen;
+animation:float 6s ease-in-out infinite;
+position:relative;
+z-index:2
+}
+
+.orbit{
+position:absolute;
+width:440px;
+height:440px;
+border:1px solid rgba(166,216,74,.25);
+border-radius:50%;
+animation:spin 28s linear infinite
+}
+
+.orbit:before,.orbit:after{
+content:"";
+position:absolute;
+width:10px;
+height:10px;
+border-radius:50%;
+background:var(--lime);
+box-shadow:0 0 20px var(--green)
+}
+
+.orbit:before{top:50px;left:45px}
+.orbit:after{
+bottom:70px;
+right:10px;
+width:6px;
+height:6px
+}
+
+.floating-tag{
+position:absolute;
+padding:13px 17px;
+border:1px solid var(--line);
+border-radius:14px;
+background:rgba(20,26,16,.85);
+backdrop-filter:blur(12px);
+font-size:12px;
+color:#e6edda;
+box-shadow:0 15px 40px #0005
+}
+
+.tag-one{top:12%;right:0}
+.tag-two{bottom:13%;left:-1%}
+
+.tag-dot{
+display:inline-block;
+width:7px;
+height:7px;
+background:var(--green);
+border-radius:50%;
+margin-right:8px;
+box-shadow:0 0 10px var(--green)
+}
+
+@keyframes float{
+50%{transform:translateY(-16px) rotate(1deg)}
+}
+
+@keyframes spin{
+to{transform:rotate(360deg)}
+}
+
+section{padding:115px 7vw}
+
+.section-head{
+display:flex;
+justify-content:space-between;
+align-items:end;
+gap:30px;
+margin-bottom:55px
+}
+
+.kicker{
+font-size:11px;
+color:var(--green);
+letter-spacing:.2em;
+text-transform:uppercase;
+font-weight:700;
+margin-bottom:16px
+}
+
+.section-head h2,.about h2{
+font:800 clamp(38px,5vw,65px)/1.02 Manrope;
+letter-spacing:-.065em;
+margin:0;
+max-width:650px
+}
+
+.section-head h2 span,.about h2 span{color:var(--green)}
+
+.section-intro{
+max-width:350px;
+color:var(--muted);
+line-height:1.8;
+font-size:14px;
+margin:0
+}
+
+.about{
+background:#11170e;
+display:grid;
+grid-template-columns:1fr 1fr;
+gap:9vw;
+align-items:center
+}
+
+.about-copy{
+color:#c0c7b5;
+line-height:1.9;
+font-size:15px
+}
+
+.about-copy p{margin:24px 0}
+
+.stat-grid{
+display:grid;
+grid-template-columns:1fr 1fr;
+gap:12px;
+margin-top:32px
+}
+
+.stat{
+padding:22px;
+background:#1a2414;
+border:1px solid var(--line);
+border-radius:16px
+}
+
+.stat strong{
+display:block;
+font:800 30px Manrope;
+color:var(--lime);
+margin-bottom:5px
+}
+
+.stat small{
+color:var(--muted);
+font-size:11px;
+text-transform:uppercase;
+letter-spacing:.1em
+}
+
+.quote-card{
+background:linear-gradient(145deg,#28351a,#131a10);
+border:1px solid var(--line);
+border-radius:28px;
+padding:42px;
+position:relative;
+overflow:hidden
+}
+
+.quote-card:after{
+content:"“";
+font:200px Georgia;
+color:rgba(198,243,106,.12);
+position:absolute;
+right:22px;
+top:-18px
+}
+
+.quote-card p{
+font:500 clamp(22px,2.5vw,32px)/1.5 Manrope;
+letter-spacing:-.04em;
+position:relative;
+z-index:1
+}
+
+.quote-card span{
+color:var(--lime);
+font-size:11px;
+letter-spacing:.16em;
+text-transform:uppercase
+}
+
+.problem{background:var(--bg)}
+
+.problem-grid{
+display:grid;
+grid-template-columns:repeat(3,1fr);
+gap:15px
+}
+
+.problem-card{
+padding:30px;
+border:1px solid rgba(255,255,255,.08);
+border-radius:18px;
+background:linear-gradient(145deg,#171d13,#10130e);
+min-height:210px;
+transition:.35s
+}
+
+.problem-card:hover{
+transform:translateY(-8px);
+border-color:rgba(198,243,106,.4)
+}
+
+.number{
+font:700 12px Manrope;
+color:var(--green);
+letter-spacing:.1em
+}
+
+.problem-card h3{
+font:700 19px Manrope;
+margin:35px 0 10px
+}
+
+.problem-card p{
+color:var(--muted);
+font-size:13px;
+line-height:1.7;
+margin:0
+}
+
+.process{background:#131a0f}
+
+.process-list{border-top:1px solid var(--line)}
+
+.process-row{
+display:grid;
+grid-template-columns:90px 1fr 1.1fr;
+gap:25px;
+align-items:center;
+padding:28px 10px;
+border-bottom:1px solid var(--line);
+transition:.3s
+}
+
+.process-row:hover{
+background:rgba(166,216,74,.045);
+padding-left:20px
+}
+
+.process-row .step{
+font:700 13px Manrope;
+color:var(--green)
+}
+
+.process-row h3{
+font:700 22px Manrope;
+margin:0
+}
+
+.process-row p{
+font-size:13px;
+color:var(--muted);
+margin:0;
+line-height:1.6
+}
+
+.journey{background:var(--bg)}
+
+.journey-track{
+display:grid;
+grid-template-columns:repeat(6,1fr);
+gap:10px;
+position:relative
+}
+
+.journey-track:before{
+content:"";
+height:1px;
+background:var(--olive);
+position:absolute;
+top:31px;
+left:7%;
+right:7%
+}
+
+.journey-step{
+text-align:center;
+position:relative
+}
+
+.journey-icon{
+width:64px;
+height:64px;
+border:1px solid rgba(198,243,106,.35);
+border-radius:50%;
+background:#172012;
+display:grid;
+place-items:center;
+margin:0 auto 22px;
+color:var(--lime);
+font-size:22px;
+position:relative;
+z-index:1;
+box-shadow:0 0 0 8px var(--bg)
+}
+
+.journey-step h3{
+font:700 15px Manrope;
+color:var(--lime);
+margin-bottom:9px
+}
+
+.journey-step p{
+font-size:12px;
+line-height:1.65;
+color:var(--muted);
+padding:0 5px
+}
+
+.experience{background:#11170e}
+
+.experience-grid{
+display:grid;
+grid-template-columns:1fr 1fr;
+gap:18px
+}
+
+.experience-card{
+border-radius:24px;
+overflow:hidden;
+background:#1b2415;
+border:1px solid var(--line)
+}
+
+.experience-card img{
+width:100%;
+display:block;
+aspect-ratio:1.38;
+object-fit:cover;
+transition:transform .7s
+}
+
+.experience-card:hover img{transform:scale(1.04)}
+
+.experience-info{padding:25px 28px}
+
+.experience-info .kicker{margin-bottom:9px}
+
+.experience-info h3{
+font:700 23px Manrope;
+margin:0 0 8px
+}
+
+.experience-info p{
+font-size:13px;
+color:var(--muted);
+line-height:1.7;
+margin:0
+}
+
+.sketches{background:var(--bg)}
+
+.sketch-grid{
+display:grid;
+grid-template-columns:repeat(2,1fr);
+gap:18px
+}
+
+.sketch{
+border:1px solid rgba(255,255,255,.1);
+border-radius:20px;
+overflow:hidden;
+background:#161d12
+}
+
+.sketch img{
+width:100%;
+display:block;
+transition:.5s
+}
+
+.sketch:hover img{transform:scale(1.025)}
+
+.sketch figcaption{
+padding:16px 20px;
+color:#c6ceb9;
+font-size:12px;
+letter-spacing:.08em;
+text-transform:uppercase
+}
+
+.presentation{
+background:linear-gradient(135deg,#192313,#0d110b);
+text-align:center
+}
+
+.presentation .section-head{
+display:block;
+text-align:center
+}
+
+.presentation .section-head h2{margin:0 auto 18px}
+.presentation .section-intro{margin:auto}
+
+.pdf-shell{
+max-width:1000px;
+margin:45px auto 0;
+padding:12px;
+background:#080a07;
+border:1px solid var(--line);
+border-radius:20px;
+box-shadow:0 30px 80px #0008
+}
+
+.pdf-shell iframe{
+width:100%;
+height:650px;
+border:0;
+border-radius:12px;
+background:#fff
+}
+
+.pdf-actions{
+margin-top:22px;
+display:flex;
+justify-content:center;
+gap:12px;
+flex-wrap:wrap
+}
+
+footer{
+padding:65px 7vw 35px;
+background:#080a07;
+border-top:1px solid rgba(255,255,255,.07)
+}
+
+.footer-top{
+display:flex;
+justify-content:space-between;
+align-items:center;
+gap:30px;
+padding-bottom:45px
+}
+
+.footer-title{
+font:800 clamp(35px,6vw,72px)/.98 Manrope;
+letter-spacing:-.07em
+}
+
+.footer-title span{color:var(--green)}
+
+.footer-bottom{
+border-top:1px solid rgba(255,255,255,.08);
+padding-top:22px;
+display:flex;
+justify-content:space-between;
+color:#7f8876;
+font-size:11px;
+letter-spacing:.08em
+}
+
+.reveal{
+opacity:0;
+transform:translateY(28px);
+transition:opacity .8s ease,transform .8s ease
+}
+
+.reveal.visible{
+opacity:1;
+transform:translateY(0)
+}
+
+.scrollbar{
+position:fixed;
+z-index:30;
+top:0;
+left:0;
+height:2px;
+width:0;
+background:var(--lime)
+}
+
+@media(max-width:850px){
+
+.navlinks{display:none}
+
+.hero{
+grid-template-columns:1fr;
+text-align:center;
+padding-top:130px
+}
+
+.hero .eyebrow,.hero-actions{justify-content:center}
+
+.hero-copy{margin:auto}
+
+.hero-art{min-height:400px}
+
+.hero-logo{width:min(80%,350px)}
+
+.orbit{width:350px;height:350px}
+
+.tag-one{right:2%}
+.tag-two{left:2%}
+
+.about{grid-template-columns:1fr}
+
+.section-head{display:block}
+
+.section-intro{margin-top:20px}
+
+.problem-grid{grid-template-columns:1fr 1fr}
+
+.journey-track{
+grid-template-columns:repeat(3,1fr);
+row-gap:35px
+}
+
+.journey-track:before{display:none}
+
+.process-row{grid-template-columns:55px 1fr}
+
+.process-row p{grid-column:2}
+
+.pdf-shell iframe{height:520px}
+}
+
+@media(max-width:560px){
+
+nav{
+height:68px;
+padding:0 5vw
+}
+
+.brand img{
+width:40px;
+height:40px
+}
+
+.brand span{font-size:17px}
+
+.nav-cta{
+font-size:10px;
+padding:10px 13px
+}
+
+.hero{
+padding:115px 6vw 60px;
+min-height:auto
+}
+
+.hero h1{font-size:62px}
+
+.hero-copy{font-size:15px}
+
+.hero-art{min-height:330px}
+
+.orbit{width:290px;height:290px}
+
+.floating-tag{
+font-size:10px;
+padding:10px 12px
+}
+
+.tag-one{top:5%}
+.tag-two{bottom:4%}
+
+section{padding:78px 6vw}
+
+.problem-grid,.experience-grid,.sketch-grid{
+grid-template-columns:1fr
+}
+
+.problem-card{min-height:170px}
+
+.problem-card h3{margin-top:22px}
+
+.journey-track{grid-template-columns:repeat(2,1fr)}
+
+.journey-step p{
+max-width:150px;
+margin:auto
+}
+
+.quote-card{padding:28px}
+
+.stat{padding:16px}
+
+.stat strong{font-size:25px}
+
+.process-row{
+gap:12px;
+padding:22px 4px
+}
+
+.process-row h3{font-size:18px}
+
+.pdf-shell{padding:5px}
+
+.pdf-shell iframe{height:430px}
+
+.footer-top,.footer-bottom{display:block}
+
+.footer-top .btn{
+display:inline-block;
+margin-top:25px
+}
+
+.footer-bottom span{
+display:block;
+margin-top:10px
+}
+}
+
+@media(prefers-reduced-motion:reduce){
+
+*,*:before,*:after{
+scroll-behavior:auto!important;
+animation:none!important;
+transition:none!important
+}
+
+.reveal{
+opacity:1;
+transform:none
+}
+}
+</style>
+</head>
+
+<body>
+
+<div class="scrollbar" id="scrollbar"></div>
+<div class="grain"></div>
+
+<nav>
+
+<a class="brand" href="#home">
+<img src="homebites-logo.png" alt="HomeBites logo">
+<span>home<b>bites.</b></span>
+</a>
+
+<div class="navlinks">
+<a href="#overview">Overview</a>
+<a href="#problem">The challenge</a>
+<a href="#process">Process</a>
+<a href="#experience">Screens</a>
+<a href="#presentation">Presentation</a>
+</div>
+
+<a class="nav-cta" href="#presentation">Explore project ↗</a>
+
+</nav>
+
+<main>
+
+<section class="hero" id="home">
+
+<div class="hero-content reveal">
+
+<div class="eyebrow">A UI / UX case study · 2025–26</div>
+
+<h1>Good food.<span>Good feels.</span></h1>
+
+<p class="hero-copy">
+A thoughtfully designed platform connecting people with trusted local home chefs — bringing healthy, homemade food a little closer to everyday life.
+</p>
+
+<div class="hero-actions">
+
+<a class="btn primary" href="#overview">
+Discover the project ↘
+</a>
+
+<a class="btn" href="homebites-presentation.pdf" target="_blank">
+View full presentation ↗
+</a>
+
+</div>
+
+<div class="hero-note">
+Healthy delights · Homemade with heart
+</div>
+
+</div>
+
+<div class="hero-art reveal">
+
+<div class="orbit"></div>
+
+<img class="hero-logo" src="homebites-logo.png" alt="HomeBites — Every Bite Feels Like Home">
+
+<div class="floating-tag tag-one">
+<i class="tag-dot"></i>Real kitchens. Real people.
+</div>
+
+<div class="floating-tag tag-two">
+✳ &nbsp;Made with care, served with love
+</div>
+
+</div>
+
+</section>
+
+<section class="about" id="overview">
+
+<div class="reveal">
+
+<div class="kicker">01 / Project overview</div>
+
+<h2>Every bite should feel <span>like home.</span></h2>
+
+<div class="about-copy">
+
+<p>
+HomeBites is a thoughtfully designed platform connecting users with local home chefs. It reimagines food delivery by focusing on authentic, homemade experiences.
+</p>
+
+<p>
+The goal was to build trust, comfort, and emotional connection through design. Unlike typical apps, it highlights real kitchens and real people behind the food.
+</p>
+
+<p>
+The experience is crafted to be simple, intuitive, and user-friendly — a space where users find comfort and home chefs find opportunity.
+</p>
+
+</div>
+
+<div class="stat-grid">
+
+<div class="stat">
+<strong>01</strong>
+<small>Customer experience</small>
+</div>
+
+<div class="stat">
+<strong>02</strong>
+<small>Chef experience</small>
+</div>
+
+</div>
+
+</div>
+
+<div class="quote-card reveal">
+
+<p>
+Making nutritious food simple, accessible, and enjoyable for everyone — without overcomplicating everyday choices.
+</p>
+
+<span>The HomeBites idea</span>
+
+</div>
+
+</section>
+
+<section class="problem" id="problem">
+
+<div class="section-head reveal">
+
+<div>
+<div class="kicker">02 / The challenge</div>
+
+<h2>There was a gap between <span>craving & trust.</span></h2>
+</div>
+
+<p class="section-intro">
+People away from home often struggle to find clean, healthy, homestyle food. At the same time, skilled homemakers need a platform to turn their cooking into an opportunity.
+</p>
+
+</div>
+
+<div class="problem-grid">
+
+<article class="problem-card reveal">
+
+<span class="number">01 — DISCOVERY</span>
+
+<h3>Finding homestyle food</h3>
+
+<p>
+Available options can be unhealthy, expensive, or far from the comfort of a home-cooked meal.
+</p>
+
+</article>
+
+<article class="problem-card reveal">
+
+<span class="number">02 — TRUST</span>
+
+<h3>Uncertainty around hygiene</h3>
+
+<p>
+Customers hesitate when they cannot understand kitchen cleanliness and food preparation standards.
+</p>
+
+</article>
+
+<article class="problem-card reveal">
+
+<span class="number">03 — OPPORTUNITY</span>
+
+<h3>Chefs need a platform</h3>
+
+<p>
+Homemakers with cooking skills need a structured way to reach customers and earn from home.
+</p>
+
+</article>
+
+</div>
+
+</section>
+
+<section class="process" id="process">
+
+<div class="section-head reveal">
+
+<div>
+<div class="kicker">03 / Design approach</div>
+
+<h2>A process built around <span>people.</span></h2>
+</div>
+
+<p class="section-intro">
+A user-centred and iterative design process, aligning each step with real user needs and project goals.
+</p>
+
+</div>
+
+<div class="process-list">
+
+<div class="process-row reveal">
+<span class="step">01 / 05</span>
+<h3>Discover</h3>
+<p>Market research · Competitor study · User interviews</p>
+</div>
+
+<div class="process-row reveal">
+<span class="step">02 / 05</span>
+<h3>Define</h3>
+<p>User personas · Journey mapping · Problem definition</p>
+</div>
+
+<div class="process-row reveal">
+<span class="step">03 / 05</span>
+<h3>Develop</h3>
+<p>Information architecture · Wireframing · User flow</p>
+</div>
+
+<div class="process-row reveal">
+<span class="step">04 / 05</span>
+<h3>Design</h3>
+<p>UI design · Prototyping · Usability testing</p>
+</div>
+
+<div class="process-row reveal">
+<span class="step">05 / 05</span>
+<h3>Deliver</h3>
+<p>Implementation · Quality assurance · Final launch</p>
+</div>
+
+</div>
+
+</section>
+
+<section class="journey">
+
+<div class="section-head reveal">
+
+<div>
+<div class="kicker">04 / User journey</div>
+
+<h2>From first discovery to <span>that first bite.</span></h2>
+</div>
+
+<p class="section-intro">
+The journey map highlights user actions, feelings, pain points, opportunities, and touchpoints at every stage.
+</p>
+
+</div>
+
+<div class="journey-track">
+
+<div class="journey-step reveal">
+<div class="journey-icon">⌕</div>
+<h3>Discover</h3>
+<p>User becomes aware of HomeBites.</p>
+</div>
+
+<div class="journey-step reveal">
+<div class="journey-icon">▤</div>
+<h3>Explore</h3>
+<p>Browses chefs, menus, and reviews.</p>
+</div>
+
+<div class="journey-step reveal">
+<div class="journey-icon">♨</div>
+<h3>Select</h3>
+<p>Selects a chef and places an order.</p>
+</div>
+
+<div class="journey-step reveal">
+<div class="journey-icon">♨</div>
+<h3>Prepare</h3>
+<p>Home chef prepares the meal with care.</p>
+</div>
+
+<div class="journey-step reveal">
+<div class="journey-icon">➜</div>
+<h3>Deliver</h3>
+<p>Meal arrives fresh and on time.</p>
+</div>
+
+<div class="journey-step reveal">
+<div class="journey-icon">♡</div>
+<h3>Enjoy</h3>
+<p>User enjoys the meal and shares feedback.</p>
+</div>
+
+</div>
+
+</section>
+
+<section class="sketches">
+
+<div class="section-head reveal">
+
+<div>
+<div class="kicker">05 / Early explorations</div>
+
+<h2>Ideas before <span>interfaces.</span></h2>
+</div>
+
+<p class="section-intro">
+Low-fidelity sketches helped shape the customer and chef flows before moving into the final experience.
+</p>
+
+</div>
+
+<div class="sketch-grid">
+
+<figure class="sketch reveal">
+
+<img src="homebites-customer-sketches.jpg" alt="Low fidelity customer onboarding sketches from the project">
+
+<figcaption>
+01 — Product direction & visual identity
+</figcaption>
+
+</figure>
+
+<figure class="sketch reveal">
+
+<img src="homebites-chef-screens.jpg" alt="HomeBites chef onboarding interface screens">
+
+<figcaption>
+02 — Chef onboarding screens
+</figcaption>
+
+</figure>
+
+</div>
+
+</section>
+
+<section class="experience" id="experience">
+
+<div class="section-head reveal">
+
+<div>
+<div class="kicker">06 / Product experience</div>
+
+<h2>Two sides. One <span>homemade ecosystem.</span></h2>
+</div>
+
+<p class="section-intro">
+The experience considers both people ordering food and home chefs preparing it — from discovery to order management.
+</p>
+
+</div>
+
+<div class="experience-grid">
+
+<article class="experience-card reveal">
+
+<img src="homebites-customer-screens.jpg" alt="HomeBites customer-facing app screens">
+
+<div class="experience-info">
+
+<div class="kicker">Customer side</div>
+
+<h3>Find your comfort food.</h3>
+
+<p>
+Explore local chefs, browse menus, request favourite dishes, and keep track of orders through a simple experience.
+</p>
+
+</div>
+
+</article>
+
+<article class="experience-card reveal">
+
+<img src="homebites-chef-screens.jpg" alt="HomeBites chef-facing app screens">
+
+<div class="experience-info">
+
+<div class="kicker">Chef side</div>
+
+<h3>Bring home chefs forward.</h3>
+
+<p>
+Manage dishes and orders, submit kitchen hygiene videos for review, and build trust with customers.
+</p>
+
+</div>
+
+</article>
+
+</div>
+
+</section>
+
+<section class="presentation" id="presentation">
+
+<div class="section-head reveal">
+
+<div class="kicker">07 / The complete project</div>
+
+<h2>Take a closer look at <span>HomeBites.</span></h2>
+
+<p class="section-intro">
+Explore the complete 16-page project presentation, including the problem statement, journey map, sketches, and app screens.
+</p>
+
+</div>
+
+<div class="pdf-shell reveal">
+
+<iframe
+src="homebites-presentation.pdf#toolbar=1&navpanes=0&view=FitH"
+title="HomeBites full project presentation">
+</iframe>
+
+</div>
+
+<div class="pdf-actions">
+
+<a class="btn primary" href="homebites-presentation.pdf" target="_blank">
+Open presentation ↗
+</a>
+
+<a class="btn" href="homebites-presentation.pdf" download>
+Download PDF ↓
+</a>
+
+</div>
+
+</section>
+
+</main>
+
+<footer>
+
+<div class="footer-top">
+
+<div>
+
+<div class="kicker">A little more homemade</div>
+
+<div class="footer-title">
+Every bite feels<br>
+<span>like home.</span>
+</div>
+
+</div>
+
+<a class="btn" href="#home">Back to top ↑</a>
+
+</div>
+
+<div class="footer-bottom">
+
+<span>HOMEBITES · UI/UX PROJECT</span>
+
+<span>Designed with care · Case study presentation</span>
+
+</div>
+
+</footer>
+
+<script>
+
+const observer = new IntersectionObserver((entries)=>{
+
+entries.forEach(entry=>{
+
+if(entry.isIntersecting){
+
+entry.target.classList.add('visible');
+
+observer.unobserve(entry.target);
+
+}
+
+});
+
+},{threshold:.12});
+
+document.querySelectorAll('.reveal').forEach(el=>observer.observe(el));
+
+const bar=document.getElementById('scrollbar');
+
+window.addEventListener('scroll',()=>{
+
+const max=document.documentElement.scrollHeight-window.innerHeight;
+
+bar.style.width=(max>0?window.scrollY/max*100:0)+'%';
+
+},{passive:true});
+
+</script>
+
+</body>
+</html>
